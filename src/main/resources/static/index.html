@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aile Bütçe ve Gider Takip Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="glass-container" id="loginView">
+        <h2 class="title">Aile Bütçesi'ne Giriş</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Kullanıcı Adı" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Şifre" required>
+            </div>
+            <button type="submit" class="btn">Giriş Yap</button>
+        </form>
+        <p id="loginError" class="error-msg"></p>
+    </div>
+
+    <div class="glass-container app-container hidden" id="appView">
+        <header>
+            <div class="header-info">
+                <h2>Merhaba, <span id="displayUsername"></span></h2>
+                <span class="role-badge" id="displayRole"></span>
+            </div>
+            <button id="logoutBtn" class="btn btn-outline">Çıkış</button>
+        </header>
+
+        <!-- Top: Summary -->
+        <div class="card glass-card summary-card mb-4">
+            <div class="summary-item">
+                <span>Toplam Gelir</span>
+                <h4 id="totalIncome" class="text-success">0.00 TL</h4>
+            </div>
+            <div class="summary-item">
+                <span>Toplam Gider</span>
+                <h4 id="totalExpense" class="text-danger">0.00 TL</h4>
+            </div>
+            <div class="summary-item">
+                <span>Kalan Bakiye</span>
+                <h4 id="netBalance">0.00 TL</h4>
+            </div>
+        </div>
+
+        <!-- Middle: Forms Grid -->
+        <div class="dashboard-grid mb-4">
+            <!-- Admin Only: Add User Form -->
+            <div class="card glass-card hidden" id="adminAddUserCard">
+                <h3>Aile Yöneticisi: Aile Bireyi Ekle</h3>
+                <form id="addUserForm">
+                    <input type="text" id="newUsername" placeholder="Kullanıcı Adı" required>
+                    <input type="password" id="newPassword" placeholder="Şifre" required>
+                    <select id="newRole">
+                        <option value="ROLE_USER">Aile Bireyi</option>
+                        <option value="ROLE_ADMIN">Aile Yöneticisi</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Ekle</button>
+                </form>
+                <p id="addUserMsg"></p>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Gelir / Harçlık Ekle</h3>
+                <form id="addIncomeForm">
+                    <input type="number" id="incAmount" placeholder="Tutar (TL)" step="0.01" required>
+                    <input type="text" id="incSource" placeholder="Kaynak (Örn: Maaş, Kira)" required>
+                    <input type="text" id="incDesc" placeholder="Açıklama" required>
+                    <input type="date" id="incDate" required>
+                    <button type="submit" class="btn btn-success">Ekle</button>
+                </form>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Gider Ekle</h3>
+                <form id="addExpenseForm">
+                    <input type="number" id="expAmount" placeholder="Tutar (TL)" step="0.01" required>
+                    <input type="text" id="expCategory" placeholder="Kategori (Örn: Market, Fatura)" required>
+                    <input type="text" id="expDesc" placeholder="Açıklama" required>
+                    <input type="date" id="expDate" required>
+                    <button type="submit" class="btn btn-danger">Ekle</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom: Admin Data Table -->
+        <div class="card glass-card mb-4 hidden" id="adminDataTableContainer">
+            <h3>Tüm Aile Bireylerinin İşlem Özeti</h3>
+            <div class="table-responsive">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>Kişi</th>
+                            <th>Tür</th>
+                            <th>Kategori / Kaynak</th>
+                            <th>Açıklama</th>
+                            <th>Tutar</th>
+                            <th>Tarih</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                        <!-- JS ile doldurulacak -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
