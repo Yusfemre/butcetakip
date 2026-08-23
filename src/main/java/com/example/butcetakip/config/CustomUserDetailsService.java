@@ -1,4 +1,4 @@
-package com.example.butcetakip.security;
+package com.example.butcetakip.config;
 
 import com.example.butcetakip.entity.User;
 import com.example.butcetakip.repository.UserRepository;

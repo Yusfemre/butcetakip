@@ -1,12 +1,9 @@
 package com.example.butcetakip.controller;
 
-import com.example.butcetakip.dto.UserRequest;
-import com.example.butcetakip.dto.UserResponse;
+import com.example.butcetakip.dto.UserDTO;
+import com.example.butcetakip.dto.TransactionDTO;
 import com.example.butcetakip.entity.Role;
-import com.example.butcetakip.dto.ExpenseResponse;
-import com.example.butcetakip.dto.IncomeResponse;
-import com.example.butcetakip.service.ExpenseService;
-import com.example.butcetakip.service.IncomeService;
+import com.example.butcetakip.service.TransactionService;
 import com.example.butcetakip.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -20,33 +17,43 @@ import java.util.List;
 public class AdminController {
 
     private final UserService userService;
-    private final ExpenseService expenseService;
-    private final IncomeService incomeService;
+    private final TransactionService transactionService;
 
-    public AdminController(UserService userService, ExpenseService expenseService, IncomeService incomeService) {
+    public AdminController(UserService userService, TransactionService transactionService) {
         this.userService = userService;
-        this.expenseService = expenseService;
-        this.incomeService = incomeService;
+        this.transactionService = transactionService;
     }
 
     @PostMapping("/users")
-    public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserRequest request, @RequestParam(defaultValue = "ROLE_USER") Role role) {
-        UserResponse response = userService.createUser(request, role);
+    public ResponseEntity<UserDTO.Response> createUser(@Valid @RequestBody UserDTO.Request request, @RequestParam(defaultValue = "ROLE_USER") Role role) {
+        UserDTO.Response response = userService.createUser(request, role);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @GetMapping("/users")
-    public ResponseEntity<List<UserResponse>> getAllUsers() {
+    public ResponseEntity<List<UserDTO.Response>> getAllUsers() {
         return ResponseEntity.ok(userService.getAllUsers());
     }
 
-    @GetMapping("/expenses")
-    public ResponseEntity<List<ExpenseResponse>> getAllExpenses() {
-        return ResponseEntity.ok(expenseService.getAllExpenses());
+    @PutMapping("/users/{id}")
+    public ResponseEntity<UserDTO.Response> updateUser(@PathVariable Long id, @Valid @RequestBody UserDTO.Request request, @RequestParam(required = false) Role role) {
+        return ResponseEntity.ok(userService.updateUser(id, request, role));
     }
 
-    @GetMapping("/incomes")
-    public ResponseEntity<List<IncomeResponse>> getAllIncomes() {
-        return ResponseEntity.ok(incomeService.getAllIncomes());
+    @DeleteMapping("/users/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/transactions")
+    public ResponseEntity<List<TransactionDTO.Response>> getAllTransactions() {
+        return ResponseEntity.ok(transactionService.getAllTransactions());
+    }
+
+    @DeleteMapping("/transactions/{id}")
+    public ResponseEntity<Void> deleteTransactionAsAdmin(@PathVariable Long id) {
+        transactionService.deleteTransactionAsAdmin(id);
+        return ResponseEntity.noContent().build();
     }
 }

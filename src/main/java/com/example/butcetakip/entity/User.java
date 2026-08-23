@@ -22,10 +22,7 @@ public class User {
     private Role role;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ExpenseRecord> expenses = new ArrayList<>();
-
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<IncomeRecord> incomes = new ArrayList<>();
+    private List<TransactionRecord> transactions = new ArrayList<>();
 
     public User() {}
 
@@ -37,8 +34,6 @@ public class User {
     public void setPassword(String password) { this.password = password; }
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }
-    public List<ExpenseRecord> getExpenses() { return expenses; }
-    public void setExpenses(List<ExpenseRecord> expenses) { this.expenses = expenses; }
-    public List<IncomeRecord> getIncomes() { return incomes; }
-    public void setIncomes(List<IncomeRecord> incomes) { this.incomes = incomes; }
+    public List<TransactionRecord> getTransactions() { return transactions; }
+    public void setTransactions(List<TransactionRecord> transactions) { this.transactions = transactions; }
 }

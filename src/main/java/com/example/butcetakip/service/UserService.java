@@ -1,18 +1,19 @@
 package com.example.butcetakip.service;
 
-import com.example.butcetakip.dto.UserRequest;
-import com.example.butcetakip.dto.UserResponse;
+import com.example.butcetakip.dto.UserDTO;
 import com.example.butcetakip.entity.Role;
 import com.example.butcetakip.entity.User;
 import com.example.butcetakip.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 public class UserService {
+
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
@@ -21,9 +22,10 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public UserResponse createUser(UserRequest request, Role role) {
-        if (userRepository.findByUsername(request.getUsername()).isPresent()) {
-            throw new RuntimeException("Username already exists");
+    @Transactional
+    public UserDTO.Response createUser(UserDTO.Request request, Role role) {
+        if (userRepository.existsByUsername(request.getUsername())) {
+            throw new RuntimeException("Bu kullanıcı adı zaten alınmış: " + request.getUsername());
         }
 
         User user = new User();
@@ -35,17 +37,43 @@ public class UserService {
         return mapToResponse(savedUser);
     }
 
-    public List<UserResponse> getAllUsers() {
+    public List<UserDTO.Response> getAllUsers() {
         return userRepository.findAll().stream()
                 .map(this::mapToResponse)
                 .collect(Collectors.toList());
     }
 
-    private UserResponse mapToResponse(User user) {
-        UserResponse response = new UserResponse();
+    @Transactional
+    public UserDTO.Response updateUser(Long id, UserDTO.Request request, Role role) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Kullanıcı bulunamadı"));
+
+        if (!user.getUsername().equals(request.getUsername()) && userRepository.existsByUsername(request.getUsername())) {
+            throw new RuntimeException("Bu kullanıcı adı zaten alınmış: " + request.getUsername());
+        }
+
+        user.setUsername(request.getUsername());
+        if (request.getPassword() != null && !request.getPassword().isEmpty()) {
+            user.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
+        if (role != null) {
+            user.setRole(role);
+        }
+
+        User updatedUser = userRepository.save(user);
+        return mapToResponse(updatedUser);
+    }
+
+    @Transactional
+    public void deleteUser(Long id) {
+        userRepository.deleteById(id);
+    }
+
+    private UserDTO.Response mapToResponse(User user) {
+        UserDTO.Response response = new UserDTO.Response();
         response.setId(user.getId());
         response.setUsername(user.getUsername());
-        response.setRole(user.getRole().name());
+        response.setRoles(java.util.Set.of("ROLE_" + user.getRole().name()));
         return response;
     }
 }

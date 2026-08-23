@@ -1,0 +1,13 @@
+package com.example.butcetakip.repository;
+
+import com.example.butcetakip.entity.TransactionRecord;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface TransactionRepository extends JpaRepository<TransactionRecord, Long> {
+    List<TransactionRecord> findByUserId(Long userId);
+    List<TransactionRecord> findByUserIdAndType(Long userId, String type);
+}

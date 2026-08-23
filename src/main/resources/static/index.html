@@ -37,85 +37,137 @@
             <button id="logoutBtn" class="btn btn-outline">Çıkış</button>
         </header>
 
-        <!-- Top: Summary -->
-        <div class="card glass-card summary-card mb-4">
-            <div class="summary-item">
-                <span>Toplam Gelir</span>
-                <h4 id="totalIncome" class="text-success">0.00 TL</h4>
-            </div>
-            <div class="summary-item">
-                <span>Toplam Gider</span>
-                <h4 id="totalExpense" class="text-danger">0.00 TL</h4>
-            </div>
-            <div class="summary-item">
-                <span>Kalan Bakiye</span>
-                <h4 id="netBalance">0.00 TL</h4>
-            </div>
-        </div>
-
-        <!-- Middle: Forms Grid -->
-        <div class="dashboard-grid mb-4">
-            <!-- Admin Only: Add User Form -->
-            <div class="card glass-card hidden" id="adminAddUserCard">
-                <h3>Aile Yöneticisi: Aile Bireyi Ekle</h3>
-                <form id="addUserForm">
-                    <input type="text" id="newUsername" placeholder="Kullanıcı Adı" required>
-                    <input type="password" id="newPassword" placeholder="Şifre" required>
-                    <select id="newRole">
-                        <option value="ROLE_USER">Aile Bireyi</option>
-                        <option value="ROLE_ADMIN">Aile Yöneticisi</option>
-                    </select>
-                    <button type="submit" class="btn btn-primary">Ekle</button>
-                </form>
-                <p id="addUserMsg"></p>
+            <!-- Analysis Banner -->
+            <div id="analysisBanner" class="glass-panel mb-4" style="font-weight:500; border-left: 4px solid #8b5cf6;">
+                Analiz yükleniyor...
             </div>
 
-            <div class="card glass-card">
-                <h3>Gelir / Harçlık Ekle</h3>
-                <form id="addIncomeForm">
-                    <input type="number" id="incAmount" placeholder="Tutar (TL)" step="0.01" required>
-                    <input type="text" id="incSource" placeholder="Kaynak (Örn: Maaş, Kira)" required>
-                    <input type="text" id="incDesc" placeholder="Açıklama" required>
-                    <input type="date" id="incDate" required>
-                    <button type="submit" class="btn btn-success">Ekle</button>
-                </form>
+            <!-- Dashboard Özet (Grid) -->
+            <div class="summary-cards">
+                <div class="glass-card income-card">
+                    <h3>Toplam Gelir</h3>
+                    <p id="totalIncome" class="amount text-success">0.00 TL</p>
+                </div>
+                <div class="glass-card expense-card">
+                    <h3>Toplam Gider</h3>
+                    <p id="totalExpense" class="amount text-danger">0.00 TL</p>
+                </div>
+                <div class="glass-card balance-card">
+                    <h3>Kalan Bakiye</h3>
+                    <p id="netBalance" class="amount">0.00 TL</p>
+                </div>
             </div>
 
-            <div class="card glass-card">
-                <h3>Gider Ekle</h3>
-                <form id="addExpenseForm">
-                    <input type="number" id="expAmount" placeholder="Tutar (TL)" step="0.01" required>
-                    <input type="text" id="expCategory" placeholder="Kategori (Örn: Market, Fatura)" required>
-                    <input type="text" id="expDesc" placeholder="Açıklama" required>
-                    <input type="date" id="expDate" required>
-                    <button type="submit" class="btn btn-danger">Ekle</button>
+            <!-- Savings Goals Section -->
+            <div class="glass-panel mb-4">
+                <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Hedefler ve Birikim (Kumbaram)</h3>
+                
+                <form id="addGoalForm" class="form-row" style="margin-bottom: 1.5rem;">
+                    <input type="text" id="goalName" placeholder="Hedef Adı (Örn: Bisiklet)" required>
+                    <input type="number" id="goalAmount" placeholder="Hedef Tutar (TL)" required>
+                    <button type="submit" class="btn btn-primary" style="flex:0.5;">Yeni Hedef Belirle</button>
                 </form>
+
+                <div id="goalsContainer" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1rem;">
+                    <!-- Goals will be injected here -->
+                </div>
             </div>
-        </div>
+
+            <!-- Formlar (Grid) -->
+            <div class="forms-grid">
+                
+                <!-- Admin: Kullanıcı Ekle -->
+                <div class="glass-panel" id="adminAddUserCard">
+                    <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: #c4b5fd;">Yönetici: Aile Bireyi Ekle</h3>
+                    <form id="addUserForm" class="form-group">
+                        <input type="text" id="newUsername" placeholder="Kullanıcı Adı" required>
+                        <input type="password" id="newPassword" placeholder="Şifre" required>
+                        <select id="newRole">
+                            <option value="ROLE_USER">AİLE BİREYİ</option>
+                            <option value="ROLE_ADMIN">AİLE YÖNETİCİSİ</option>
+                        </select>
+                        <button type="submit" class="btn btn-outline" style="width:100%; border-color:#8b5cf6; color:#8b5cf6;">Kullanıcı Ekle</button>
+                        <p id="addUserMsg" style="margin-top:5px; font-size:0.9rem; font-weight:500; text-align:center;"></p>
+                    </form>
+                </div>
+
+                <!-- Gelir Ekle -->
+                <div class="glass-panel">
+                    <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: #34d399;">Gelir / Harçlık Ekle</h3>
+                    <form id="addIncomeForm" class="form-group">
+                        <input type="number" id="incAmount" placeholder="Miktar (TL)" required>
+                        <input type="text" id="incSource" placeholder="Kategori (Örn: Maaş)" required>
+                        <input type="text" id="incDesc" placeholder="Açıklama">
+                        <input type="date" id="incDate" required>
+                        <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; color:#94a3b8;">
+                            <input type="checkbox" id="incRecurring" style="width:auto;"> Her ay tekrarla
+                        </label>
+                        <button type="submit" class="btn btn-success">Gelir Ekle</button>
+                    </form>
+                </div>
+
+                <!-- Gider Ekle -->
+                <div class="glass-panel">
+                    <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: #f87171;">Gider Ekle</h3>
+                    <form id="addExpenseForm" class="form-group">
+                        <input type="number" id="expAmount" placeholder="Miktar (TL)" required>
+                        <input type="text" id="expCategory" placeholder="Kategori (Örn: Fatura)" required>
+                        <input type="text" id="expDesc" placeholder="Açıklama">
+                        <input type="date" id="expDate" required>
+                        <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; color:#94a3b8;">
+                            <input type="checkbox" id="expRecurring" style="width:auto;"> Her ay tekrarla
+                        </label>
+                        <button type="submit" class="btn btn-danger">Gider Ekle</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- İşlem Geçmişi (Herkes Görebilir) -->
+            <div class="glass-panel" style="margin-top: 20px;">
+                <h3 style="margin-bottom: 15px; font-size: 1.1rem;">Son İşlemlerim (Özet)</h3>
+                <div class="table-responsive">
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th>Tip</th>
+                                <th>Kategori</th>
+                                <th>Açıklama</th>
+                                <th>Tutar</th>
+                                <th>Tarih</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <!-- User transactions will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
         <!-- Bottom: Admin Data Table -->
-        <div class="card glass-card mb-4 hidden" id="adminDataTableContainer">
-            <h3>Tüm Aile Bireylerinin İşlem Özeti</h3>
+        <div class="glass-panel mb-4 hidden" id="adminDataTableContainer" style="margin-top:20px;">
+            <h3 style="margin-bottom: 15px; font-size: 1.2rem; color: #c4b5fd;">Yönetici Paneli: Tüm Aile İşlemleri</h3>
             <div class="table-responsive">
                 <table class="glass-table">
                     <thead>
                         <tr>
-                            <th>Kişi</th>
-                            <th>Tür</th>
-                            <th>Kategori / Kaynak</th>
+                            <th>Kullanıcı</th>
+                            <th>Tip</th>
+                            <th>Kategori</th>
                             <th>Açıklama</th>
                             <th>Tutar</th>
                             <th>Tarih</th>
+                            <th>İşlem</th>
                         </tr>
                     </thead>
                     <tbody id="adminTableBody">
-                        <!-- JS ile doldurulacak -->
+                        <!-- Admin verileri buraya -->
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-
+    
     <script src="app.js"></script>
 </body>
 </html>
